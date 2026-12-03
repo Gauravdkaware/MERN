@@ -1,4 +1,5 @@
 import Button from "./components/Button";
+import GameCoin from "./components/GameCoin";
 import GreetClassBased from "./components/GreetClassBased";
 import GreetFunctional from "./components/GreetFunctional";
 
@@ -9,6 +10,7 @@ function App() {
   };
   return (
     <>
+      <GameCoin />
       <h1 style={{ textAlign: "center", color: "red" }}>Hello Worls!</h1>
       <p style={paraDesign}>
         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur,

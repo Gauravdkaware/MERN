@@ -1,0 +1,68 @@
+const movies = [
+  {
+    id: 1,
+    name: "Inception",
+    releaseDate: "2010-07-16",
+    rating: 8.8,
+    originCountry: "USA",
+    poster: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+  },
+  {
+    id: 2,
+    name: "Interstellar",
+    releaseDate: "2014-11-07",
+    rating: 8.7,
+    originCountry: "USA",
+    poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+  },
+  {
+    id: 3,
+    name: "3 Idiots",
+    releaseDate: "2009-12-25",
+    rating: 8.4,
+    originCountry: "India",
+    poster: "https://image.tmdb.org/t/p/w500/66A9MqXOyVFCssoloscw79z8Tew.jpg",
+  },
+  {
+    id: 4,
+    name: "The Dark Knight",
+    releaseDate: "2008-07-18",
+    rating: 9.0,
+    originCountry: "USA",
+    poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+  },
+  {
+    id: 5,
+    name: "Dangal",
+    releaseDate: "2016-12-23",
+    rating: 8.3,
+    originCountry: "India",
+    poster: "https://image.tmdb.org/t/p/w500/cJRPOLEexI7qp2DKtFfCh7YaaUG.jpg",
+  },
+  {
+    id: 6,
+    name: "Parasite",
+    releaseDate: "2019-05-30",
+    rating: 8.5,
+    originCountry: "South Korea",
+    poster: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+  },
+  {
+    id: 7,
+    name: "Avengers: Endgame",
+    releaseDate: "2019-04-26",
+    rating: 8.4,
+    originCountry: "USA",
+    poster: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+  },
+  {
+    id: 8,
+    name: "Drishyam",
+    releaseDate: "2015-07-31",
+    rating: 8.2,
+    originCountry: "India",
+    poster: "https://image.tmdb.org/t/p/w500/6o7l0zyp7v6n4yF2dX7QjQZ3Z0A.jpg",
+  },
+];
+
+export default movies;

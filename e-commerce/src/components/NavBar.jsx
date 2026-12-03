@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { ThemeContext } from "../context/ThemeProvider";
 import { toast } from "react-toastify";
+import { FaShoppingCart } from "react-icons/fa";
+import { CartContext } from "../context/CartContext";
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -15,6 +17,12 @@ const Navbar = () => {
   };
 
   const { theme, toggleTheme } = useContext(ThemeContext);
+
+  const { state } = useContext(CartContext);
+  const cartCount = state.cart.reduce(
+    (total, item) => total + item.quantity,
+    0,
+  );
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4 shadow fixed-top">
@@ -35,6 +43,17 @@ const Navbar = () => {
         <span className="text-white">
           Welcome, <strong>{user?.name}</strong>
         </span>
+
+        <button
+          className="btn btn-outline-primary position-relative"
+          onClick={() => navigate("/cart")}
+        >
+          <FaShoppingCart size={20} />
+
+          <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {cartCount}
+          </span>
+        </button>
         <button
           className={`theme-toggle theme-${theme}`}
           onClick={toggleTheme}

@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { getProducts } from "../api/productAPI";
 import { useNavigate } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
+import { FaShoppingCart, FaArrowRight } from "react-icons/fa";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
@@ -50,6 +52,14 @@ const ProductList = () => {
 
   const handleViewDetails = (id) => {
     navigate(`/products/${id}`);
+  };
+
+  const { state, dispatch } = useContext(CartContext);
+  const handleAddToCart = (product) => {
+    dispatch({
+      type: "ADD_TO_CART",
+      payload: product,
+    });
   };
 
   return (
@@ -113,12 +123,23 @@ const ProductList = () => {
                       ({product.rating?.count} reviews)
                     </span>
                   </div>
-                  <button
-                    className="btn btn-primary w-100 mt-2"
-                    onClick={() => handleViewDetails(product.id)}
-                  >
-                    View Details
-                  </button>
+                  <div className="d-flex gap-2 mt-2">
+                    <button
+                      className="btn btn-success btn-sm flex-fill rounded-pill"
+                      onClick={() => handleAddToCart(product)}
+                    >
+                      <FaShoppingCart className="me-1" size={12} />
+                      Add
+                    </button>
+
+                    <button
+                      className="btn btn-outline-primary btn-sm flex-fill rounded-pill"
+                      onClick={() => handleViewDetails(product.id)}
+                    >
+                      View Details
+                      <FaArrowRight className="ms-1" size={11} />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getProjects } from "../API/projectAPI";
+import { useNavigate } from "react-router-dom";
 
 const ProjectList = () => {
   const [projects, setProjects] = useState([]);
@@ -58,10 +59,30 @@ const ProjectList = () => {
     setCurrentPage(1);
   }, [search, department, priority, status]);
 
+  // Open Add form
+  const navigate = useNavigate();
+
   return (
     <>
       <div className="container mt-4">
-        <h2 className="mb-3">Project List</h2>
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h2 className="mb-0">Project List</h2>
+
+          <button
+            className="btn btn-primary"
+            onClick={() =>
+              navigate("/projects/add", {
+                state: {
+                  departments,
+                  priorities,
+                  statuses,
+                },
+              })
+            }
+          >
+            + Add Project
+          </button>
+        </div>
         {/* Filters */}
         <div className="row mb-3">
           <div className="col-md-3 mb-2">

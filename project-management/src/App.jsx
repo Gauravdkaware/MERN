@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import NavBar from "./components/NavBar";
 import ProjectList from "./components/ProjectList";
 import ProjectForm from "./components/ProjectForm";
+import { ToastContainer } from "react-toastify";
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
           <Route path="/projects/edit/:id" element={<ProjectForm />}></Route>
         </Routes>
       </BrowserRouter>
+      <ToastContainer position="top-right" autoClose={3000} />
     </>
   );
 };

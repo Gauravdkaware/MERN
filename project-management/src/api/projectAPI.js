@@ -9,12 +9,32 @@ export async function getProjects() {
   }
 }
 
-export async function createNewProject() {
-  const res = await axiosInstance.post("/projects");
+export async function addProject(data) {
+  const res = await axiosInstance.post("/projects", data);
 
   if (res) {
     return res.data;
   } else {
     console.log("Error while creating project ");
+  }
+}
+
+export async function editProject(id, data) {
+  const res = await axiosInstance.put(`/projects/${id}`, data);
+
+  if (res) {
+    return res.data;
+  } else {
+    console.log("Error while editing project ");
+  }
+}
+
+export async function deleteProject(id) {
+  const res = await axiosInstance.delete(`/projects/${id}`);
+
+  if (res) {
+    return res.data;
+  } else {
+    console.log("Error while deleting project ");
   }
 }

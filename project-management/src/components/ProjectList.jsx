@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { getProjects } from "../API/projectAPI";
+import { getProjects, addProject } from "../API/projectAPI";
 import { useNavigate } from "react-router-dom";
+import ProjectModal from "./ProjectModal";
+import { toast } from "react-toastify";
 
 const ProjectList = () => {
   const [projects, setProjects] = useState([]);
@@ -13,13 +15,13 @@ const ProjectList = () => {
   const projectsPerPage = 10;
   const [currentPage, setCurrentPage] = useState(1);
 
-  async function fetchData() {
+  async function fetchProjects() {
     const data = await getProjects();
     setProjects(data);
   }
 
   useEffect(() => {
-    fetchData();
+    fetchProjects();
   }, []);
 
   // Unique dropdown values
@@ -60,7 +62,69 @@ const ProjectList = () => {
   }, [search, department, priority, status]);
 
   // Open Add form
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
+
+  // Open Add Modal
+  const [showModal, setShowModal] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
+
+  const initialFormData = {
+    ProjectName: "",
+    Details: "",
+    priority: "",
+    Department: "",
+    status: "",
+    startDate: "",
+    EndDate: "",
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleAdd = () => {
+    setIsEdit(false);
+    setSelectedId(null);
+    setFormData(initialFormData);
+    setShowModal(true);
+  };
+
+  const handleEdit = (id, item) => {
+    setIsEdit(true);
+    setSelectedId(id);
+    setFormData(item);
+    setShowModal(true);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      if (isEdit) {
+        await editProject(selectedId, formData);
+        toast.success("Project updated successfully!");
+      } else {
+        await addProject(formData);
+        toast.success("Project created successfully!");
+      }
+
+      setShowModal(false);
+
+      // Refresh project list
+      fetchProjects();
+    } catch (error) {
+      console.error("Error saving project:", error);
+      toast.error("Something went wrong!");
+    }
+  };
 
   return (
     <>
@@ -68,7 +132,7 @@ const ProjectList = () => {
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h2 className="mb-0">Project List</h2>
 
-          <button
+          {/* <button
             className="btn btn-primary"
             onClick={() =>
               navigate("/projects/add", {
@@ -80,6 +144,9 @@ const ProjectList = () => {
               })
             }
           >
+            + Add Project
+          </button> */}
+          <button className="btn btn-primary" onClick={handleAdd}>
             + Add Project
           </button>
         </div>
@@ -221,6 +288,19 @@ const ProjectList = () => {
             </ul>
           </nav>
         </div>
+
+        {/* PROJECT MODAL */}
+        <ProjectModal
+          show={showModal}
+          handleClose={() => setShowModal(false)}
+          handleSubmit={handleSubmit}
+          formData={formData}
+          handleChange={handleChange}
+          isEdit={isEdit}
+          departments={departments}
+          priorities={priorities}
+          statuses={statuses}
+        />
       </div>
     </>
   );

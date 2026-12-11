@@ -1,10 +1,13 @@
+import { useContext } from "react";
+import { MovieContext } from "../context/MovieContext";
 import { useParams, useNavigate } from "react-router-dom";
-import { FaStar, FaRegStar } from "react-icons/fa";
+import { FaStar, FaRegStar, FaHeart, FaRegHeart } from "react-icons/fa";
 
-const MovieDetails = ({ movies }) => {
+const MovieDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const movie = movies.find((item) => item.id === Number(id));
+  const { movieList, addFavorite, loading } = useContext(MovieContext);
+  const movie = movieList.find((item) => String(item.id) === id);
   if (!movie) {
     return (
       <div className="container mt-5 text-center">
@@ -30,6 +33,11 @@ const MovieDetails = ({ movies }) => {
 
     return stars;
   };
+
+  const handleFavorite = () => {
+    addFavorite(movie.id);
+  };
+
   return (
     <div className="container mt-5">
       <button
@@ -51,6 +59,26 @@ const MovieDetails = ({ movies }) => {
 
         <div className="col-md-8">
           <h2 className="mb-3">{movie.name}</h2>
+
+          <div className="d-flex align-items-center mb-3">
+            <button
+              className="btn btn-outline-danger"
+              onClick={handleFavorite}
+              title={
+                movie.isFavorite ? "Remove from favorites" : "Add to favorites"
+              }
+            >
+              {movie.isFavorite ? (
+                <FaHeart className="text-danger" />
+              ) : (
+                <FaRegHeart />
+              )}
+            </button>
+
+            <span className="ms-2">
+              {movie.isFavorite ? "Remove from Favorites" : "Add to Favorites"}
+            </span>
+          </div>
 
           <h5 className="mb-3">
             {renderStars(movie.rating)}

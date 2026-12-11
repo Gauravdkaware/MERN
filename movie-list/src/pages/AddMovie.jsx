@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { MovieContext } from "../context/MovieContext";
 
-const AddMovie = ({ addMovie }) => {
+const AddMovie = () => {
+  const { addMovie } = useContext(MovieContext);
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
@@ -19,18 +21,22 @@ const AddMovie = ({ addMovie }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newMovie = {
       ...formData,
-      id: Date.now(),
       rating: Number(formData.rating),
+      isFavorite: false,
     };
 
-    addMovie(newMovie);
-    toast.success("Movie added successfully!");
-    navigate("/");
+    try {
+      await addMovie(newMovie);
+      toast.success("Movie added successfully!");
+      navigate("/");
+    } catch (error) {
+      toast.error("Failed to add movie");
+    }
   };
   return (
     <div className="container mt-5">

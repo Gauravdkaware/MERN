@@ -1,8 +1,14 @@
 import { useEffect, useState } from "react";
-import { getProjects, addProject } from "../API/projectAPI";
+import {
+  getProjects,
+  addProject,
+  editProject,
+  deleteProject,
+} from "../API/projectAPI";
 import { useNavigate } from "react-router-dom";
 import ProjectModal from "./ProjectModal";
 import { toast } from "react-toastify";
+import { FaEdit, FaTrash } from "react-icons/fa";
 
 const ProjectList = () => {
   const [projects, setProjects] = useState([]);
@@ -102,6 +108,16 @@ const ProjectList = () => {
     setSelectedId(id);
     setFormData(item);
     setShowModal(true);
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteProject(id);
+      toast.success("Project deleted successfully!");
+      fetchProjects();
+    } catch (error) {
+      toast.error("Failed to delete project!");
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -213,6 +229,7 @@ const ProjectList = () => {
               <th>Department</th>
               <th>Priority</th>
               <th>Status</th>
+              <th>Action</th>
             </tr>
           </thead>
 
@@ -230,6 +247,23 @@ const ProjectList = () => {
                   <td>{project.Department}</td>
                   <td>{project.priority}</td>
                   <td>{project.status}</td>
+                  <td>
+                    <button
+                      className="btn btn-sm btn-outline-primary me-2"
+                      onClick={() => handleEdit(project.id, project)}
+                      title="Edit Project"
+                    >
+                      <FaEdit />
+                    </button>
+
+                    <button
+                      className="btn btn-sm btn-outline-danger"
+                      onClick={() => handleDelete(project.id)}
+                      title="Delete Project"
+                    >
+                      <FaTrash />
+                    </button>
+                  </td>
                 </tr>
               ))
             ) : (

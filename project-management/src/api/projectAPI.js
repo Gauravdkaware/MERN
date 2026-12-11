@@ -31,10 +31,5 @@ export async function editProject(id, data) {
 
 export async function deleteProject(id) {
   const res = await axiosInstance.delete(`/projects/${id}`);
-
-  if (res) {
-    return res.data;
-  } else {
-    console.log("Error while deleting project ");
-  }
+  return res.data;
 }

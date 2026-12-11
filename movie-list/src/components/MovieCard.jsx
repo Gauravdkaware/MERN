@@ -1,4 +1,4 @@
-import { FaStar, FaRegStar } from "react-icons/fa";
+import { FaStar, FaRegStar, FaHeart, FaRegHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 const MovieCard = ({ movie }) => {
   const renderStars = (rating) => {
@@ -28,14 +28,21 @@ const MovieCard = ({ movie }) => {
         />
 
         <div className="card-body">
-          <h5 className="card-title">
-            <Link
-              to={`/movies/${movie.id}`}
-              className="text-decoration-none text-dark"
-            >
-              {movie.name}
-            </Link>
-          </h5>
+          <div className="d-flex align-items-center gap-2">
+            <h5 className="card-title">
+              <Link
+                to={`/movies/${movie.id}`}
+                className="text-decoration-none text-dark"
+              >
+                {movie.name}
+              </Link>
+            </h5>
+            {movie.isFavorite ? (
+              <FaHeart className="text-danger" />
+            ) : (
+              <FaRegHeart />
+            )}
+          </div>
 
           <p className="mb-2">
             {renderStars(movie.rating)}

@@ -1,13 +1,1008 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>movie-list</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toy Shop</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- First Nav -->
+    <div class="container-fluid top-bar px-3">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div class="left-first d-flex">
+          <p class="mb-0">Welcome you to ToyShop!</p>
+        </div>
+        <div class="right-first d-flex align-items-center">
+          <button
+            class="btn customHover"
+            data-bs-toggle="modal"
+            data-bs-target="#loginModal"
+          >
+            SignIn / Join
+          </button>
+          <div class="dropdown">
+            <button
+              class="btn dropdown-toggle customHover"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              USA $
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <button class="dropdown-item" type="button">EUR</button>
+              </li>
+              <li>
+                <button class="dropdown-item" type="button">USD</button>
+              </li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button
+              class="btn dropdown-toggle customHover"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              English
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <button class="dropdown-item" type="button">English</button>
+              </li>
+              <li>
+                <button class="dropdown-item" type="button">Francais</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="mt-1" />
+
+    <!-- Second Nav -->
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="left-second pe-4">
+        <a href="index.html">
+          <img src="./assets/logo.png" alt="" width="200" height="40" />
+        </a>
+      </div>
+      <div class="middle-second flex-grow-1 px-5">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter your search key..."
+            aria-label="Enter your search key..."
+            aria-describedby="button-addon2"
+          />
+          <button class="btn search-button" type="button" id="button-addon2">
+            Search
+          </button>
+        </div>
+      </div>
+      <div class="right-second d-flex justify-content-around ps-4 gap-3">
+        <i class="fa-solid fa-shuffle fs-3 position-relative">
+          <span
+            class="badge sm position-absolute top-100 start-90 translate-middle rounded-pill text-bg-info text-white"
+            >0</span
+          >
+        </i>
+        <i class="fa-regular fa-heart fs-3 position-relative">
+          <span
+            class="badge sm position-absolute top-100 start-90 translate-middle rounded-pill text-bg-info text-white"
+            >0</span
+          >
+        </i>
+        <i class="fa-solid fa-cart-shopping fs-3 position-relative">
+          <span
+            class="badge sm position-absolute top-100 start-90 translate-middle rounded-pill text-bg-info text-white"
+            >0</span
+          >
+        </i>
+      </div>
+    </div>
+
+    <!-- Third Nav -->
+    <nav class="navbar navbar-expand-lg bg-info mt-4">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#"> All Categories </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Baby Toys</a></li>
+                <li><a class="dropdown-item" href="#">Baby Toddler</a></li>
+                <li><a class="dropdown-item" href="#">Outdoor Play</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#"> Shop </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Shop Left</a></li>
+                <li><a class="dropdown-item" href="#">Shop Right</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#"> Product </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Product 1</a></li>
+                <li><a class="dropdown-item" href="#">Product 2</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#"> Pages </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">My Account</a></li>
+                <li><a class="dropdown-item" href="#">My Wishlist</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="aboutUs.html">About Us</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div
+      id="carouselExampleSlidesOnly"
+      class="carousel slide"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#carouselExampleSlidesOnly"
+          data-bs-slide-to="0"
+          class="active"
+          aria-current="true"
+          aria-label="Slide 1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#carouselExampleSlidesOnly"
+          data-bs-slide-to="1"
+          aria-label="Slide 2"
+        ></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="./assets/carousel-1.jpg" class="d-block w-100" alt="..." />
+        </div>
+        <div class="carousel-item">
+          <img src="./assets/carousel-2.jpg" class="d-block w-100" alt="..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <div class="container-fluid support-container w-100 mt-5">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="row">
+            <div class="col-2">
+              <i class="fa-regular fa-truck"></i>
+            </div>
+            <div class="col-10">
+              <h6>Free Shipping</h6>
+              <p>On all orders over $75.00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="row">
+            <div class="col-2">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div class="col-10">
+              <h6>Free Returns</h6>
+              <p>Returns are free within 9 days</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="row">
+            <div class="col-2">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div class="col-10">
+              <h6>100% Payment Secure</h6>
+              <p>Your payment are safe with us.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="row">
+            <div class="col-2">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="col-10">
+              <h6>Support 24/7</h6>
+              <p>Contact us 24 hours a day</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Arrivals -->
+    <div class="container-fluid w-100 mt-5">
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="featured-products">
+            <div class="featured-title"><h2>Featured Products</h2></div>
+            <div class="featured-list">
+              <div class="featured-item">
+                <img src="./assets/product-1.jpg" alt="..." />
+                <div class="card-body ms-3">
+                  <h5 class="text-secondary">STUDIO DESIGN</h5>
+                  <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                  <div class="star-icon">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <h6 class="text-info mt-1"><b>$40.00</b></h6>
+                </div>
+              </div>
+              <hr />
+              <div class="featured-item">
+                <img src="./assets/product-2.jpg" alt="..." />
+                <div class="card-body ms-3">
+                  <h5 class="text-secondary">STUDIO DESIGN</h5>
+                  <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                  <div class="star-icon">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <h6 class="text-info mt-1"><b>$40.00</b></h6>
+                </div>
+              </div>
+              <hr />
+              <div class="featured-item">
+                <img src="./assets/product-3.jpg" alt="..." />
+                <div class="card-body ms-3">
+                  <h5 class="text-secondary">STUDIO DESIGN</h5>
+                  <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                  <div class="star-icon">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <h6 class="text-info mt-1"><b>$40.00</b></h6>
+                </div>
+              </div>
+              <hr />
+              <div class="featured-item">
+                <img src="./assets/product-4.jpg" alt="..." />
+                <div class="card-body ms-3">
+                  <h5 class="text-secondary">STUDIO DESIGN</h5>
+                  <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                  <div class="star-icon">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <h6 class="text-info mt-1"><b>$40.00</b></h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="new-arrivals">
+            <h2>New Arrivals</h2>
+            <div class="row mt-1 g-4">
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-1.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-2.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-3.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-4.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-5.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-6.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-7.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6 col-12">
+                <div class="new-arrivals-card">
+                  <div class="product-image">
+                    <img src="./assets/product-8.jpg" alt="..." />
+                    <div class="search-icon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                  </div>
+                  <div class="new-arrivals-card-body ms-3">
+                    <h5 class="text-secondary">STUDIO DESIGN</h5>
+                    <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+                    <div class="star-icon">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h6 class="product-price text-info mt-1"><b>$40.00</b></h6>
+                    <!-- Hover content -->
+                    <div class="hover-actions">
+                      <b>ADD TO CART</b>
+                      <i class="fa-solid fa-shuffle"></i>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Images -->
+    <div class="container-fluid two-images w-100 mt-5">
+      <div class="row">
+        <div class="col-md-6 toy-box">
+          <div class="img-box">
+            <img src="./assets/toy-1.jpg" alt="" />
+          </div>
+          <div class="toy-text">
+            <h2>Fly For Run</h2>
+            <h2>Airplane</h2>
+            <button>Shop Now →</button>
+          </div>
+        </div>
+        <div class="col-md-6 toy-box">
+          <div class="img-box">
+            <img src="./assets/toy-2.jpg" alt="" />
+          </div>
+          <div class="toy-text">
+            <h2>Toy Super</h2>
+            <h2>Spring Sale</h2>
+            <button>Shop Now →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recently Added -->
+    <div class="container-fluid recent-container w-100 mt-5">
+      <h2>Recently Added</h2>
+      <div class="row mt-3 g-4">
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-1.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-info mt-1"><b>$40.00</b></h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-2.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Checked Wool..</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-info mt-1"><b>$29.00</b></h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-3.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Brixton Patrol A...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-info mt-1"><b>$9.00 - $26.00</b></h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-4.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Fila Locker Roo...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-danger mt-1">
+                <b><del class="text-secondary me-1">$62.00</del>$55.00</b>
+              </h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-5.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Water and Wind...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-info mt-1"><b>$75.00</b></h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-6.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>New Balance...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-danger mt-1">
+                <b><del class="text-secondary me-1">$62.00</del>$52.00</b>
+              </h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-7.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Madden By Stev...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-info mt-1"><b>$29.00 - $75.00</b></h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <div class="recent-card">
+            <img src="./assets/product-8.jpg" alt="..." />
+            <div class="card-body ms-3">
+              <h5 class="text-secondary">STUDIO DESIGN</h5>
+              <p class="text-dark mb-0"><b>Juicy Couture...</b></p>
+              <div class="star-icon">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h6 class="text-info mt-1"><b>$10.00</b></h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Image -->
+    <div class="container-fluid two-images w-100 mt-5">
+      <div class="row">
+        <div class="toy-box">
+          <div class="img-box">
+            <img src="./assets/toy-3.jpg" alt="" />
+          </div>
+          <div class="toy-text">
+            <h2>Wooden Toys</h2>
+            <h1>Up To 70% Off</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Categories -->
+    <div class="container-fluid categories-container w-100 mt-5">
+      <h2>Popular Categories</h2>
+      <div class="row mt-3 g-4">
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="category-card">
+            <img src="./assets/toy-1.jpg" alt="Preschool Toys" />
+            <div class="card-content">
+              <h3>Preschool Toys</h3>
+              <p>Toddler Toys</p>
+              <p>Preschool Building</p>
+              <p>Figures & Animals</p>
+              <p>Pretend Play</p>
+              <a href="#">VIEW MORE <span>›</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="category-card">
+            <img src="./assets/toy-1.jpg" alt="Preschool Toys" />
+            <div class="card-content">
+              <h3>Game Puzzles</h3>
+              <p>Board Games</p>
+              <p>Classic Games</p>
+              <p>Card Games</p>
+              <p>Electronic Games</p>
+              <a href="#">VIEW MORE <span>›</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="category-card">
+            <img src="./assets/toy-1.jpg" alt="Preschool Toys" />
+            <div class="card-content">
+              <h3>Baby Toddler</h3>
+              <p>Toddler Toys</p>
+              <p>Bath Toys</p>
+              <p>Figures & Animals</p>
+              <p>Pretend Play</p>
+              <a href="#">VIEW MORE <span>›</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="category-card">
+            <img src="./assets/toy-1.jpg" alt="Preschool Toys" />
+            <div class="card-content">
+              <h3>Building Sets</h3>
+              <p>Magnetic Sets</p>
+              <p>Meccano</p>
+              <p>Mega Blocks</p>
+              <p>Mega Construx</p>
+              <a href="#">VIEW MORE <span>›</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="category-card">
+            <img src="./assets/toy-1.jpg" alt="Preschool Toys" />
+            <div class="card-content">
+              <h3>Kid Arts & Crafts</h3>
+              <p>Clay, Dough & Sand Art</p>
+              <p>Crafts & Activities</p>
+              <p>Easels & Storage</p>
+              <p>Art Tables</p>
+              <a href="#">VIEW MORE <span>›</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="category-card">
+            <img src="./assets/toy-1.jpg" alt="Preschool Toys" />
+            <div class="card-content">
+              <h3>Ourdoor Play</h3>
+              <p>Sand & Water Tables</p>
+              <p>Bath Toys</p>
+              <p>Inflatable bouncers</p>
+              <p>Outdoor Activities</p>
+              <a href="#">VIEW MORE <span>›</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <footer>
+      <div class="container-fluid bottom-container w-100 mt-5">
+        <div class="row mt-5">
+          <div class="first-sub col-md-4">
+            <img src="./assets/logo.png" alt="" width="200" height="40" />
+            <p class="mt-4">
+              We are a team of designers and developers that create high quality
+              Magento, Prestashop, Opencart.
+            </p>
+            <div class="row">
+              <div class="col-md-2 phone">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div class="col-md-10">
+                <p class="mb-1">NEED HELP?</p>
+                <h5>(+800) 345 678, (+800) 123 456</h5>
+              </div>
+            </div>
+            <div
+              class="icon-container d-flex mt-3 justify-content-start gap-3 ms-2"
+            >
+              <i class="fa-brands fa-twitter"></i>
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-google-plus"></i>
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+          </div>
+          <div class="second-sub col-md-2">
+            <h5><b>Information</b></h5>
+            <hr />
+            <ul class="list-unstyled mt-4">
+              <li>Delivery</li>
+              <li>About Us</li>
+              <li>Secure Payment</li>
+              <li>Contact Us</li>
+              <li>Sitemap</li>
+              <li>Stores</li>
+            </ul>
+          </div>
+          <div class="third-sub col-md-2">
+            <h5><b>Custom Links</b></h5>
+            <hr />
+            <ul class="list-unstyled mt-4">
+              <li>Legal Notice</li>
+              <li>Prices Drop</li>
+              <li>New Products</li>
+              <li>Best Sales</li>
+              <li>Login</li>
+              <li>My Account</li>
+            </ul>
+          </div>
+          <div class="fourth-sub col-md-4">
+            <h5><b>Newsletter</b></h5>
+            <hr />
+            <p class="mt-4">
+              You may unsubscribe at any moment. For that purpose, please find
+              our contact info in the legal notice.
+            </p>
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Your email address"
+                aria-label="Your email address"
+                aria-describedby="button-addon2"
+              />
+              <button class="btn email-button" type="button" id="button-addon2">
+                Sign Up
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-4">
+            <p>
+              © Copyright 2026 ToyShop - All Rights Reserved - Powered by
+              WooVina Theme.
+            </p>
+          </div>
+          <div class="img-container d-flex col-md-4">
+            <img src="./assets/american-express.png" alt="" />
+            <img src="./assets/PayPal.png" alt="" />
+            <img src="./assets/Bitcoin.png" alt="" />
+            <img src="./assets/Mastercard.png" alt="" />
+            <img src="./assets/Visa.png" alt="" />
+          </div>
+          <div class="col-md-4"></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- LogIn Modal -->
+    <div
+      class="modal fade"
+      id="loginModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button
+              type="button"
+              class="btn-close rounded-circle"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <h1 class="modal-title fs-5 text-center" id="exampleModalLabel">
+            Log In
+          </h1>
+          <p class="text-secondary-emphasis text-center">
+            Become a part of our community!
+          </p>
+          <div class="modal-body">
+            <div class="form-floating mb-3">
+              <input
+                type="email"
+                class="form-control"
+                id="floatingInput"
+                placeholder="Username"
+              />
+              <label for="floatingInput">Email address</label>
+            </div>
+            <div class="form-floating">
+              <input
+                type="password"
+                class="form-control"
+                id="floatingPassword"
+                placeholder="Password"
+              />
+              <label for="floatingPassword">Password</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-info">
+              <b>LOGIN</b>
+            </button>
+            <div>
+              <p class="text-secondary">Forgot your password? Get help</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
